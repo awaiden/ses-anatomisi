@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "skills": {
+    "dialex": {
+      "source": "awaiden/dialex",
+      "commit": "1963abce0cef1998cda2e9ff43d8fc12c62e1d67",
+      "sourceType": "github",
+      "skillPath": "skills/dialex/SKILL.md",
+      "computedHash": "2cb1d462331b214da9c967f17a5273e80323535a57d5796267b532b77d4c8e99"
+    },
+    "dialex-translate": {
+      "source": "awaiden/dialex",
+      "commit": "1963abce0cef1998cda2e9ff43d8fc12c62e1d67",
+      "sourceType": "github",
+      "skillPath": "skills/dialex-translate/SKILL.md",
+      "computedHash": "01bea34fcfa890c28a15983275a21700ff0bba8204bd79a69c50c9386023b82e"
+    },
+    "ui-sdk": {
+      "source": "vercel-labs/ui",
+      "commit": "926dab872d1f2aa23df4bd9b5cf21c879c9abac9",
+      "sourceType": "github",
+      "skillPath": "packages/core/skills/ui-sdk/SKILL.md",
+      "computedHash": "cabe635c8f279e77b50a265c499ea2e8ebd471574b96acfc61a11a147d553e6d"
+    }
+  }
+}

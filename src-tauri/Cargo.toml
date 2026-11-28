@@ -1,0 +1,40 @@
+[package]
+name = "ses-anatomisi"
+version = "0.1.0"
+description = "Ses Anatomisi Studio - Turkish vocal tract anatomy visualizer, live mic analyzer, YouTube audio loader, and MP4 recorder"
+authors = ["awaiden"]
+license = "MIT"
+repository = "https://github.com/awaiden/ses-anatomisi"
+edition = "2024"
+
+[lib]
+name = "ses_anatomisi_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "process", "io-util", "sync", "time"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "stream"] }
+rustfft = "6"
+nalgebra = "0.33"
+hound = "3.5"
+regex = "1"
+dirs = "6"
+chrono = "0.4"
+futures-util = "0.3"
+tempfile = "3"
+thiserror = "2"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true

@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-25T17:49:00Z",
+  "title": "Design System: Ses Anatomisi Studio",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Vermilion Ink",
+        "canonical": "#c84323",
+        "tonalRamp": ["#2e0f07", "#5c1e0e", "#8f2f17", "#c84323", "#e05a38", "#eb8267", "#f4b19f", "#fbe5df"]
+      },
+      "archival-bone": {
+        "role": "neutral",
+        "displayName": "Archival Bone",
+        "canonical": "#f3efe6",
+        "tonalRamp": ["#262420", "#454139", "#6e685c", "#999182", "#bfb7a6", "#dfd7c6", "#eae4d7", "#f3efe6"]
+      },
+      "obsidian-well": {
+        "role": "neutral",
+        "displayName": "Obsidian Well",
+        "canonical": "#111214",
+        "tonalRamp": ["#08090c", "#111214", "#181715", "#2e2c29", "#4a4640", "#767066", "#a69e92", "#e9e3d8"]
+      }
+    },
+    "typographyMeta": {
+      "title": { "displayName": "Title", "purpose": "Panel headings and dialog titles." },
+      "body": { "displayName": "Body", "purpose": "Controls, lyrics editor, and settings rows." },
+      "label": { "displayName": "Label", "purpose": "Toolbar lockup, mode badge, specimen bar telemetry, and status bar." }
+    },
+    "shadows": [
+      { "name": "stage-well", "value": "0 12px 32px rgba(0, 0, 0, 0.45)", "purpose": "Recessed obsidian stage frame depth." },
+      { "name": "popover", "value": "0 12px 28px rgba(26, 25, 23, 0.16)", "purpose": "Floating select menus and toasts." }
+    ],
+    "motion": [
+      { "name": "control-transition", "value": "140ms ease", "purpose": "Button and toggle hover/active transitions." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary studio action (Play, Whisper Align).",
+      "html": "<button class=\"ds-btn-primary\">Oynat</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 9px; border-radius: 5px; border: 1px solid #c84323; background: #c84323; color: #fbf9f4; font-size: 11.5px; font-weight: 600; cursor: pointer; transition: background-color 140ms ease; } .ds-btn-primary:hover { background: #b23a1e; } .ds-btn-primary:focus-visible { outline: 2px solid #c84323; outline-offset: 1px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Standard toolbar and transport control.",
+      "html": "<button class=\"ds-btn-secondary\">Proje Aç</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 9px; border-radius: 5px; border: 1px solid #cfc7b6; background: #f8f5ee; color: #1a1917; font-size: 12px; font-weight: 600; cursor: pointer; transition: background-color 140ms ease; } .ds-btn-secondary:hover { background: #e4ddce; } .ds-btn-secondary:focus-visible { outline: 2px solid #c84323; outline-offset: 1px; }"
+    },
+    {
+      "name": "Archival Card",
+      "kind": "card",
+      "refersTo": "card-surface",
+      "description": "Elevated paper container for source, lyrics, and settings.",
+      "html": "<div class=\"ds-card\">Aktif Ses Kaynağı</div>",
+      "css": ".ds-card { background: #f8f5ee; color: #1a1917; border: 1px solid #cfc7b6; border-radius: 6px; padding: 12px; font-size: 12px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Anatomical Lithograph Plate",
+    "overview": "Warm archival bone studio chrome frames a recessed obsidian vocal-tract specimen well so the 60 FPS anatomical canvas reads like a backlit plate. A nocturnal dark theme (toggled via next-themes) shifts the bone chrome into smoked charcoal-umber for late-night editing while keeping the stage recessed.",
+    "keyCharacteristics": [
+      "Archival bone and stone chrome paired with an obsidian specimen well",
+      "Single vermilion accent reserved for playback, selection, and primary actions",
+      "Monospace tabular telemetry in the Sagittal Specimen Callout Bar"
+    ],
+    "rules": [
+      {
+        "name": "The Canvas Separation Rule",
+        "body": "Studio chrome tokens never alter the Canvas 2D export renderer (`src/lib/renderer.ts`) or its export theme presets.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do use Lucide monochrome stroke icons (14px, 1.75 stroke) instead of emoji glyphs.",
+      "Do preserve accessible labels and keyboard shortcuts across all studio controls."
+    ],
+    "donts": [
+      "Don't introduce hardcoded dark-navy hex values in component inline styles; always use `--ui-*` tokens or Tailwind theme utilities.",
+      "Don't modify `src/lib/renderer.ts` export themes when styling studio chrome."
+    ]
+  }
+}
